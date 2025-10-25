@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
+/* Base theme tokens */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: 240 100% 98%;
+  --foreground: 210 17% 25%;
+
+  --card: 208 52% 93%;
+  --card-foreground: 210 17% 25%;
+
+  --primary: 4 99% 66%;
+  --primary-foreground: 240 100% 98%;
+
+  --secondary: 210 17% 35%;
+  --secondary-foreground: 240 100% 98%;
+
+  --muted: 208 40% 90%;
+  --muted-foreground: 215 20% 50%;
+
+  --border: 208 30% 85%;
+  --input: 208 30% 88%;
+  --ring: 4 99% 66%;
+
+  --accent: 215 27% 47%;
+  --accent-foreground: 240 100% 98%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 240 100% 98%;
+
+  --popover: 208 52% 95%;
+  --popover-foreground: 210 17% 25%;
+
+  --radius: 0.75rem;
+
+  --gradient-primary: linear-gradient(135deg, hsl(4 99% 66%), hsl(215 27% 47%));
+  --gradient-hero: linear-gradient(135deg, hsl(4 99% 66% / 0.1), hsl(215 27% 47% / 0.08));
+  --gradient-card: linear-gradient(135deg, hsl(208 52% 93%), hsl(215 27% 47% / 0.05));
+
+  --shadow-sm: 0 2px 4px 0 rgb(87 115 153 / 0.08), 0 1px 2px 0 rgb(73 88 103 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(87 115 153 / 0.12), 0 2px 6px -1px rgb(73 88 103 / 0.08);
+  --shadow-lg: 0 10px 24px -4px rgb(87 115 153 / 0.15), 0 4px 12px -2px rgb(73 88 103 / 0.1);
+  --shadow-xl: 0 20px 40px -8px rgb(87 115 153 / 0.18), 0 8px 16px -4px rgb(73 88 103 / 0.12);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Light theme overrides */
+.light {
+  --background: 240 100% 98%;
+  --foreground: 210 17% 25%;
+
+  --card: 208 52% 93%;
+  --card-foreground: 210 17% 25%;
+
+  --primary: 4 99% 66%;
+  --primary-foreground: 240 100% 98%;
+
+  --secondary: 210 17% 35%;
+  --secondary-foreground: 240 100% 98%;
+
+  --muted: 208 40% 90%;
+  --muted-foreground: 215 20% 50%;
+
+  --border: 208 30% 85%;
+  --input: 208 30% 88%;
+  --ring: 4 99% 66%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark theme overrides */
+.dark {
+  --background: 210 20% 10%;
+  --foreground: 240 100% 98%;
+
+  --card: 210 18% 14%;
+  --card-foreground: 240 100% 98%;
+
+  --primary: 4 95% 64%;
+  --primary-foreground: 240 100% 98%;
+
+  --secondary: 210 17% 25%;
+  --secondary-foreground: 240 100% 98%;
+
+  --muted: 210 15% 18%;
+  --muted-foreground: 240 100% 98%;
+
+  --border: 210 15% 22%;
+  --input: 210 15% 22%;
+  --ring: 4 95% 64%;
 }
 
+/* Base styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: inherit;
+  transition: all 0.3s ease;
 }
+
+* {
+  border-color: hsl(var(--border));
+}
+
+/* Text colors */
+.text-primary { color: hsl(var(--primary)) !important; }
+.text-primary-foreground { color: hsl(var(--primary-foreground)) !important; }
+.text-secondary { color: hsl(var(--secondary)) !important; }
+.text-secondary-foreground { color: hsl(var(--secondary-foreground)) !important; }
+.text-muted { color: hsl(var(--muted)) !important; }
+.text-muted-foreground { color: hsl(var(--muted-foreground)) !important; }
+.text-accent { color: hsl(var(--accent)) !important; }
+.text-accent-foreground { color: hsl(var(--accent-foreground)) !important; }
+.text-destructive { color: hsl(var(--destructive)) !important; }
+.text-destructive-foreground { color: hsl(var(--destructive-foreground)) !important; }
+.text-card { color: hsl(var(--card-foreground)) !important; }
+
+/* Background colors */
+.bg-primary { background-color: hsl(var(--primary)) !important; }
+.bg-primary-foreground { background-color: hsl(var(--primary-foreground)) !important; }
+.bg-secondary { background-color: hsl(var(--secondary)) !important; }
+.bg-secondary-foreground { background-color: hsl(var(--secondary-foreground)) !important; }
+.bg-muted { background-color: hsl(var(--muted)) !important; }
+.bg-muted-foreground { background-color: hsl(var(--muted-foreground)) !important; }
+.bg-accent { background-color: hsl(var(--accent)) !important; }
+.bg-destructive { background-color: hsl(var(--destructive)) !important; }
+.bg-card { background-color: hsl(var(--card)) !important; }
+.bg-popover { background-color: hsl(var(--popover)) !important; }
+
+/* Gradients */
+.bg-gradient-primary { background-image: var(--gradient-primary) !important; }
+.bg-gradient-hero { background-image: var(--gradient-hero) !important; }
+.bg-gradient-card { background-image: var(--gradient-card) !important; }
+
+/* Shadows */
+.shadow-sm { box-shadow: var(--shadow-sm) !important; }
+.shadow-md { box-shadow: var(--shadow-md) !important; }
+.shadow-lg { box-shadow: var(--shadow-lg) !important; }
+.shadow-xl { box-shadow: var(--shadow-xl) !important; }
+
+/* Border radius */
+.rounded-sm { border-radius: calc(var(--radius) - 4px) !important; }
+.rounded-md { border-radius: calc(var(--radius) - 2px) !important; }
+.rounded-lg { border-radius: var(--radius) !important; }
+.rounded-xl { border-radius: calc(var(--radius) + 4px) !important; }
+.rounded-2xl { border-radius: calc(var(--radius) + 8px) !important; }
+.rounded-3xl { border-radius: calc(var(--radius) + 12px) !important; }
+
+/* Animations */
+@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-up { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes scale-in { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.animate-accordion-down { animation: accordion-down 0.2s ease-out; }
+.animate-accordion-up { animation: accordion-up 0.2s ease-out; }
+.animate-fade-in { animation: fade-in 0.5s ease-out; }
+.animate-slide-up { animation: slide-up 0.5s ease-out; }
+.animate-scale-in { animation: scale-in 0.3s ease-out; }
